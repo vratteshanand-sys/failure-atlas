@@ -1,0 +1,142 @@
+{
+  "baseline": {
+    "nodes": [
+      {
+        "id": "orders-east"
+      },
+      {
+        "id": "orders-west"
+      },
+      {
+        "id": "identity"
+      },
+      {
+        "id": "payment-provider"
+      },
+      {
+        "id": "order-store",
+        "groups": [
+          {
+            "rule": "all",
+            "members": [
+              "orders-east"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "checkout",
+        "groups": [
+          {
+            "rule": "all",
+            "members": [
+              "order-store",
+              "payment-provider",
+              "identity"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "order-history",
+        "groups": [
+          {
+            "rule": "all",
+            "members": [
+              "identity",
+              "order-store"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalogue",
+        "groups": [
+          {
+            "rule": "all",
+            "members": [
+              "identity"
+            ]
+          }
+        ]
+      }
+    ],
+    "journeys": [
+      "checkout",
+      "order-history",
+      "catalogue"
+    ]
+  },
+  "proposal": {
+    "nodes": [
+      {
+        "id": "orders-east"
+      },
+      {
+        "id": "orders-west"
+      },
+      {
+        "id": "identity"
+      },
+      {
+        "id": "payment-provider"
+      },
+      {
+        "id": "order-store",
+        "groups": [
+          {
+            "rule": "any",
+            "members": [
+              "orders-east",
+              "orders-west"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "checkout",
+        "groups": [
+          {
+            "rule": "all",
+            "members": [
+              "order-store",
+              "payment-provider",
+              "identity"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "order-history",
+        "groups": [
+          {
+            "rule": "all",
+            "members": [
+              "identity",
+              "order-store"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "catalogue",
+        "groups": [
+          {
+            "rule": "all",
+            "members": [
+              "identity"
+            ]
+          }
+        ]
+      }
+    ],
+    "journeys": [
+      "checkout",
+      "order-history",
+      "catalogue"
+    ]
+  },
+  "faults": [
+    "orders-east"
+  ]
+}

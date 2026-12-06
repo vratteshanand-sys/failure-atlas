@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failure Atlas | Resilience Workbench</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" type="module"></script>
+</head>
+<body>
+<header><strong>Failure Atlas</strong><span>Resilience Workbench</span></header>
+<main>
+<section class="intro">
+<h1>What breaks when<br> a dependency fails?</h1>
+<p>Run the same incident against two architectures and trace the impact on customer journeys.</p>
+</section>
+<section class="panel" aria-labelledby="scenario-title">
+<div class="bar"><h2 id="scenario-title">Incident simulation</h2><span class="tag">Modeled impact</span></div>
+<form>
+<label for="scenario">Demo scenario</label>
+<div class="controls">
+<select id="scenario">
+<option value="orders-east">East orders database offline</option>
+<option value="identity">Shared identity offline</option>
+<option value="payment-provider">Payment provider offline</option>
+<option value="">All services restored</option>
+</select>
+<button type="submit">Run comparison</button>
+<button type="button" id="export" disabled>Export evidence</button>
+</div>
+<details><summary>Import or edit comparison JSON</summary>
+<label for="model">Comparison model</label>
+<textarea id="model" spellcheck="false" maxlength="131072" rows="9"></textarea>
+<button type="button" id="use-demo">Restore demo model</button>
+</details>
+</form>
+<p id="status" role="status"></p>
+<div id="metrics" class="metrics"></div>
+<div class="workbench">
+<div class="table-wrap"><table><caption>Service and journey health</caption>
+<thead><tr><th scope="col">Service</th><th scope="col">Baseline</th><th scope="col">Proposal</th></tr></thead>
+<tbody id="services"></tbody></table></div>
+<aside id="reason" aria-live="polite"><h3>Dependency evidence</h3><p>Select a service to inspect its dependency rules.</p></aside>
+</div>
+</section>
+<footer>Estimates assume the service dependencies and initiating faults in the supplied model.</footer>
+</main>
+</body>
+</html>
